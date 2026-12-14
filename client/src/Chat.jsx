@@ -19,6 +19,7 @@ export default function Chat({ onLogout }) {
   const [picked, setPicked] = useState([]);
   const [groupName, setGroupName] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(async () => {
     const [me, users, conversations] = await Promise.all([
@@ -39,6 +40,8 @@ export default function Chat({ onLogout }) {
   }
 
   async function startConversation(body) {
+    if (busy) return;
+    setBusy(true);
     setError("");
     try {
       const conversation = await api("/conversations", { method: "POST", body });
@@ -49,6 +52,8 @@ export default function Chat({ onLogout }) {
       setGroupName("");
     } catch (err) {
       setError(err.message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -108,7 +113,7 @@ export default function Chat({ onLogout }) {
           placeholder="Group name"
           maxLength={30}
         />
-        <button
+        <button disabled={busy}
           onClick={() => startConversation({ isGroup: true, name: groupName, userIds: picked })}
         >
           Create group
