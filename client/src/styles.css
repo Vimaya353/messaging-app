@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5fb; color: #1d1f2b; }
+input, textarea, button { font: inherit; padding: 8px; border-radius: 6px; border: 1px solid #c8cbd9; }
+button { background: #4f46e5; color: white; border: none; cursor: pointer; }
+button:disabled { opacity: 0.5; }
+button.link { background: none; color: #4f46e5; padding: 4px; }
+.card { max-width: 420px; margin: 40px auto; padding: 24px; background: white; border-radius: 12px; }
+form, label { display: flex; flex-direction: column; gap: 8px; }
+.error { color: #c0262d; }
+.layout { display: grid; grid-template-columns: 260px 1fr; height: 100vh; }
+aside { display: flex; flex-direction: column; gap: 6px; padding: 12px; background: white; overflow-y: auto; }
+aside input:not([type="checkbox"]), aside button { flex-shrink: 0; }
+.row { text-align: left; background: #eef0ff; color: #1d1f2b; }
+.person { display: flex; align-items: center; gap: 6px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #c7c9f5; display: inline-grid; place-items: center; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #b8bac6; margin-left: auto; }
+.dot.on { background: #22a559; }
+main { min-width: 0; min-height: 0; overflow-y: auto; }
+.chat { display: flex; flex-direction: column; height: 100%; padding: 12px; }
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.bubble { align-self: flex-start; background: white; padding: 8px 12px; border-radius: 12px; max-width: 75%; overflow-wrap: anywhere; }
+.bubble.mine { align-self: flex-end; background: #dfe1ff; }
+.bubble p { margin: 4px 0; }
+.bubble img { display: block; max-width: 100%; max-height: 300px; }
+.composer { flex-direction: row; flex-wrap: wrap; }
+.composer input[name="text"] { flex: 1; min-width: 180px; }
+
+@media (max-width: 600px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: 45vh 55vh; }
+}
